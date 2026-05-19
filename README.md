@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Video Competitor Intelligence & Report Generator
 
-## Getting Started
+Production-ready Next.js application that turns public YouTube channel and video metadata into a strategic competitor report with charts, insight cards, and a downloadable PowerPoint deck.
 
-First, run the development server:
+## Features
+
+- Real YouTube channel discovery from company names
+- Public metadata analysis with no mock outputs
+- Strategic comparison across up to four competitors
+- Executive summary, ranking, gaps, and recommendations
+- Recharts-based analytics dashboard
+- Animated loading state with progress messaging
+- Dark and light mode
+- Copy-insights action
+- Client-ready PowerPoint export with 10 slides
+- Responsive SaaS-style UI
+
+## Tech Stack
+
+- Next.js 14 App Router
+- TypeScript
+- Tailwind CSS
+- shadcn-style UI primitives
+- Recharts
+- Framer Motion
+- next-themes
+- pptxgenjs
+- YouTube Data API v3
+
+## Local Setup
+
+1. Install dependencies.
+
+```bash
+npm install
+```
+
+2. Create your environment file.
+
+```bash
+copy .env.example .env.local
+```
+
+3. Add your YouTube Data API key to `.env.local`.
+
+4. Run the app.
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## API Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The app uses the YouTube Data API v3. Create a key in Google Cloud, enable the YouTube Data API, and store the key in `YOUTUBE_API_KEY`.
 
-## Learn More
+The implementation uses:
 
-To learn more about Next.js, take a look at the following resources:
+- `search.list` to discover likely official channels
+- `channels.list` to fetch channel statistics and the uploads playlist
+- `playlistItems.list` to fetch recent uploads
+- `videos.list` to fetch per-video statistics and durations
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Deploy on Vercel after setting the environment variable:
 
-## Deploy on Vercel
+1. Push the repository to GitHub.
+2. Import the project into Vercel.
+3. Add `YOUTUBE_API_KEY` in the project environment settings.
+4. Deploy.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The app is configured for server-side YouTube fetching and PowerPoint generation in Node runtime routes.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Architecture
+
+- `src/app` contains the App Router pages and API routes.
+- `src/lib/youtube.ts` handles YouTube API access and channel matching.
+- `src/lib/analysis.ts` performs metric aggregation, scoring, and strategic insight generation.
+- `src/lib/pptx.ts` builds the client-ready PowerPoint deck.
+- `src/components` contains the dashboard UI, charts, theme toggle, and shadcn-style primitives.
+- `src/types/report.ts` defines the shared report data model.
+
+## Screenshots
+
+- Homepage: add screenshot after first launch.
+- Results dashboard: add screenshot after generating a report.
+- PowerPoint export: add screenshot after downloading the deck.
+
+## Notes
+
+- If a channel hides likes, comments, or subscriber counts, the app preserves the report and degrades gracefully.
+- Channel matching is confidence-based, so review the resolved channel names before external use.
