@@ -9,15 +9,15 @@ const pptxTheme = {
 };
 
 const COLORS = {
-  background: "0D1426",
-  panel: "111C34",
-  panelAlt: "152341",
-  text: "F3F7FF",
-  muted: "A7B1C8",
-  accent: "18D6D1",
-  accent2: "F9A24A",
-  accent3: "8B5CF6",
-  grid: "233251",
+  background: "F7F3FF",
+  panel: "FFFFFF",
+  panelAlt: "F3ECFF",
+  text: "23123B",
+  muted: "6B5A86",
+  accent: "7C3AED",
+  accent2: "A855F7",
+  accent3: "C084FC",
+  grid: "DCCCF5",
 };
 
 function addFooter(slide: PptxGenJS.Slide, slideNumber: number, generatedAtLabel: string, pptx: PptxGenJS) {
@@ -26,8 +26,8 @@ function addFooter(slide: PptxGenJS.Slide, slideNumber: number, generatedAtLabel
     y: 6.84,
     w: 13.33,
     h: 0.16,
-    line: { color: COLORS.grid, transparency: 35 },
-    fill: { color: COLORS.grid, transparency: 60 },
+    line: { color: COLORS.grid, transparency: 20 },
+    fill: { color: COLORS.grid, transparency: 40 },
   });
 
   slide.addText(`Generated ${generatedAtLabel}`, {
@@ -95,7 +95,7 @@ function addMetricCard(
     w,
     h,
     rectRadius: 0.08,
-    line: { color: COLORS.grid, transparency: 25 },
+    line: { color: COLORS.grid, transparency: 5 },
     fill: { color: COLORS.panel },
   });
 
@@ -162,9 +162,9 @@ export async function buildReportPptx(report: IntelligenceReport) {
   const slide1 = pptx.addSlide();
   slide1.background = { color: COLORS.background };
   slide1.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 13.33, h: 7.5, fill: { color: COLORS.background }, line: { color: COLORS.background, transparency: 100 } });
-  slide1.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 13.33, h: 7.5, line: { color: COLORS.background, transparency: 100 }, fill: { color: "0B1020", transparency: 15 } });
-  slide1.addShape(pptx.ShapeType.ellipse, { x: 9.9, y: 0.55, w: 2.9, h: 2.9, line: { color: COLORS.accent, transparency: 100 }, fill: { color: COLORS.accent, transparency: 88 } });
-  slide1.addShape(pptx.ShapeType.ellipse, { x: 8.85, y: 3.3, w: 3.9, h: 3.9, line: { color: COLORS.accent2, transparency: 100 }, fill: { color: COLORS.accent2, transparency: 90 } });
+  slide1.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 13.33, h: 7.5, line: { color: COLORS.background, transparency: 100 }, fill: { color: "FCFAFF", transparency: 8 } });
+  slide1.addShape(pptx.ShapeType.ellipse, { x: 9.9, y: 0.55, w: 2.9, h: 2.9, line: { color: COLORS.accent, transparency: 100 }, fill: { color: COLORS.accent, transparency: 86 } });
+  slide1.addShape(pptx.ShapeType.ellipse, { x: 8.85, y: 3.3, w: 3.9, h: 3.9, line: { color: COLORS.accent2, transparency: 100 }, fill: { color: COLORS.accent2, transparency: 88 } });
   slide1.addText("Video Competitor Intelligence\n& Report Generator", {
     x: 0.7,
     y: 1.0,
@@ -203,7 +203,7 @@ export async function buildReportPptx(report: IntelligenceReport) {
     fontSize: 12,
     color: COLORS.text,
   });
-  slide1.addShape(pptx.ShapeType.roundRect, { x: 0.72, y: 4.35, w: 4.3, h: 1.15, rectRadius: 0.08, fill: { color: COLORS.panel, transparency: 8 }, line: { color: COLORS.grid, transparency: 30 } });
+  slide1.addShape(pptx.ShapeType.roundRect, { x: 0.72, y: 4.35, w: 4.3, h: 1.15, rectRadius: 0.08, fill: { color: COLORS.panel, transparency: 8 }, line: { color: COLORS.grid, transparency: 5 } });
   slide1.addText("Prepared for decision makers who need a fast, defensible view of the YouTube battlefield.", {
     x: 1.0,
     y: 4.65,
@@ -232,7 +232,7 @@ export async function buildReportPptx(report: IntelligenceReport) {
   addMetricCard(slide2, 0.55, 1.35, 3.9, 1.0, "Overall leader", report.comparison.overallLeader, COLORS.accent, pptx);
   addMetricCard(slide2, 4.62, 1.35, 3.9, 1.0, "Best engagement", report.comparison.strongestEngagement, COLORS.accent2, pptx);
   addMetricCard(slide2, 8.69, 1.35, 3.95, 1.0, "Most consistent", report.comparison.mostConsistent, COLORS.accent3, pptx);
-  slide2.addShape(pptx.ShapeType.roundRect, { x: 0.55, y: 2.65, w: 12.1, h: 2.05, rectRadius: 0.08, fill: { color: COLORS.panel }, line: { color: COLORS.grid, transparency: 25 } });
+  slide2.addShape(pptx.ShapeType.roundRect, { x: 0.55, y: 2.65, w: 12.1, h: 2.05, rectRadius: 0.08, fill: { color: COLORS.panel }, line: { color: COLORS.grid, transparency: 5 } });
   slide2.addText("Key strategic observations", {
     x: 0.82,
     y: 2.9,
@@ -244,7 +244,7 @@ export async function buildReportPptx(report: IntelligenceReport) {
     color: COLORS.text,
   });
   addBullets(slide2, report.keyInsights.slice(0, 3), 0.9, 3.18, 11.4, 1.2, 10.5);
-  slide2.addShape(pptx.ShapeType.roundRect, { x: 0.55, y: 4.95, w: 12.1, h: 1.15, rectRadius: 0.08, fill: { color: COLORS.panelAlt }, line: { color: COLORS.grid, transparency: 25 } });
+  slide2.addShape(pptx.ShapeType.roundRect, { x: 0.55, y: 4.95, w: 12.1, h: 1.15, rectRadius: 0.08, fill: { color: COLORS.panelAlt }, line: { color: COLORS.grid, transparency: 5 } });
   slide2.addText(report.executiveSummary, {
     x: 0.82,
     y: 5.2,
@@ -276,7 +276,7 @@ export async function buildReportPptx(report: IntelligenceReport) {
     showValue: false,
     showCatName: false,
     chartColors: [COLORS.accent, COLORS.accent2],
-    gridLine: { color: COLORS.grid, transparency: 45 },
+    gridLine: { color: COLORS.grid, transparency: 20 },
     valAxisMinVal: 0,
     dataLabelColor: COLORS.text,
     dataLabelPosition: "outEnd",
@@ -316,7 +316,7 @@ export async function buildReportPptx(report: IntelligenceReport) {
       fontSize: 9,
       color: COLORS.text,
       border: { color: COLORS.grid, pt: 0.8 },
-      fill: { color: COLORS.background },
+      fill: { color: COLORS.panel },
       rowH: 0.36,
       colW: [1.6, 0.9, 1.1, 0.7],
     },
@@ -339,7 +339,7 @@ export async function buildReportPptx(report: IntelligenceReport) {
     chartColors: [COLORS.accent2, COLORS.accent],
     catAxisLabelFontFace: "Space Grotesk",
     valAxisLabelFontFace: "Space Grotesk",
-    gridLine: { color: COLORS.grid, transparency: 45 },
+    gridLine: { color: COLORS.grid, transparency: 20 },
     dataLabelColor: COLORS.text,
     dataLabelPosition: "outEnd",
   } as never);
@@ -396,7 +396,7 @@ export async function buildReportPptx(report: IntelligenceReport) {
     chartColors: [COLORS.accent, COLORS.accent3],
     catAxisLabelFontFace: "Space Grotesk",
     valAxisLabelFontFace: "Space Grotesk",
-    gridLine: { color: COLORS.grid, transparency: 45 },
+    gridLine: { color: COLORS.grid, transparency: 20 },
     dataLabelColor: COLORS.text,
   } as never);
   slide5.addText("What the numbers mean", {
@@ -421,7 +421,7 @@ export async function buildReportPptx(report: IntelligenceReport) {
       Math.round(company.averageLikes).toLocaleString(),
       Math.round(company.averageComments).toLocaleString(),
     ])] as never,
-    { x: 8.1, y: 3.6, w: 4.25, h: 2.65, fontFace: "Space Grotesk", fontSize: 9, color: COLORS.text, border: { color: COLORS.grid, pt: 0.7 }, fill: { color: COLORS.background }, rowH: 0.36, colW: [1.35, 0.75, 0.7, 0.8] },
+    { x: 8.1, y: 3.6, w: 4.25, h: 2.65, fontFace: "Space Grotesk", fontSize: 9, color: COLORS.text, border: { color: COLORS.grid, pt: 0.7 }, fill: { color: COLORS.panel }, rowH: 0.36, colW: [1.35, 0.75, 0.7, 0.8] },
   );
   addFooter(slide5, 5, report.generatedAtLabel, pptx);
 
@@ -442,7 +442,7 @@ export async function buildReportPptx(report: IntelligenceReport) {
       fontFace: "Space Grotesk",
       fontSize: 8.3,
       color: COLORS.text,
-      fill: { color: COLORS.background },
+      fill: { color: COLORS.panel },
       border: { color: COLORS.grid, pt: 0.7 },
       rowH: 0.4,
       colW: [1.2, 3.2, 0.9, 0.9],
@@ -478,7 +478,7 @@ export async function buildReportPptx(report: IntelligenceReport) {
     chartColors: [COLORS.accent, COLORS.accent2, COLORS.accent3, "22C55E"],
     catAxisLabelFontFace: "Space Grotesk",
     valAxisLabelFontFace: "Space Grotesk",
-    gridLine: { color: COLORS.grid, transparency: 45 },
+    gridLine: { color: COLORS.grid, transparency: 20 },
     dataLabelColor: COLORS.text,
   } as never);
   addBullets(slide7, [
@@ -568,13 +568,13 @@ export async function buildReportPptx(report: IntelligenceReport) {
     chartColors: [COLORS.accent],
     catAxisLabelFontFace: "Space Grotesk",
     valAxisLabelFontFace: "Space Grotesk",
-    gridLine: { color: COLORS.grid, transparency: 45 },
+    gridLine: { color: COLORS.grid, transparency: 20 },
     dataLabelColor: COLORS.text,
     dataLabelPosition: "outEnd",
   } as never);
   slide10.addTable(
     [["Rank", "Company", "Score"], ...report.comparison.ranking.map((entry) => [entry.rank.toString(), entry.companyName, entry.score.toFixed(1)])] as never,
-    { x: 8.28, y: 1.55, w: 4.1, h: 2.3, fontFace: "Space Grotesk", fontSize: 9, color: COLORS.text, fill: { color: COLORS.background }, border: { color: COLORS.grid, pt: 0.7 }, rowH: 0.38, colW: [0.6, 2.4, 0.6] },
+    { x: 8.28, y: 1.55, w: 4.1, h: 2.3, fontFace: "Space Grotesk", fontSize: 9, color: COLORS.text, fill: { color: COLORS.panel }, border: { color: COLORS.grid, pt: 0.7 }, rowH: 0.38, colW: [0.6, 2.4, 0.6] },
   );
   slide10.addText(`Winner: ${report.comparison.overallLeader}`, { x: 8.28, y: 4.2, w: 3.0, h: 0.26, fontFace: "Space Grotesk", fontSize: 12, bold: true, color: COLORS.text });
   slide10.addText("The ranking is a strategic composite, not a vanity scoreboard. A lower-ranked channel can still win a specific category such as views or cadence.", { x: 8.28, y: 4.55, w: 3.95, h: 0.85, fontFace: "Space Grotesk", fontSize: 10, color: COLORS.muted, fit: "shrink" });
